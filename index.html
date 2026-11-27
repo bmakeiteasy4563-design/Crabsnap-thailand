@@ -53,6 +53,8 @@
 #printArea .pthumb{width:44px;height:44px;object-fit:cover;float:left;margin-right:6px;border-radius:4px}
 .unit-note{color:var(--gold2);margin-left:4px}.history-unit{font-size:9px;font-weight:800;color:#8b692e;text-align:right;margin-top:3px}.qc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 20px 6px}.qc-btn{display:flex;align-items:center;gap:8px;border:1px solid #dce4de;background:#fff;border-radius:12px;padding:10px;text-align:left;font-family:inherit;color:#33473d;min-width:0}.qc-btn:active{background:#e7f2eb}.qc-emoji{font-size:18px;flex:none}.qc-txt{flex:1;min-width:0}.qc-sub{display:block;font-size:9px;font-weight:700;color:#7d8a83;margin-top:3px}.qc-name{display:block;font-size:10.5px;font-weight:800;line-height:1.3}.qc-plus{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#e7f2eb;color:var(--pine);font-weight:900}
 .carb small{font-size:.62em;font-weight:700;opacity:.7}.total-value .unit-note{font-size:.5em}
+.sum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sum-box{border:1px solid #e4e9e5;border-radius:12px;padding:11px 12px;background:#fbfdfb}.sum-t{font-size:9px;font-weight:800;color:#8a958e}.sum-v{font-size:20px;font-weight:900;color:#24483f;margin-top:5px}.sum-v small{font-size:10px;font-weight:800;color:#78827c}.sum-n{font-size:9px;color:#8a958e;margin-top:4px}.sum-h{font-size:11px;font-weight:900;color:#24483f;margin:16px 0 8px}.sum-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #edf1ed;font-size:11px}.sum-rn{flex:1.3;min-width:0;font-weight:800;color:#33473d}.sum-rn small{color:#8a958e;font-weight:700}.sum-bar{flex:1;height:7px;background:#edf1ed;border-radius:9px;overflow:hidden}.sum-bar span{display:block;height:100%;background:#0b5a53;border-radius:9px}.sum-rv{width:34px;text-align:right;font-weight:900;color:#24483f}
+.fill-btn{border:0;background:#f6ecd5;color:#8b692e;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:850;flex:none}
 </style>
 </head>
 <body>
@@ -87,8 +89,10 @@
     </section>
   </div>
   <section class="card history" id="history"><div class="card-head"><div><div class="card-title" id="historyTitle">ประวัติอาหารวันนี้</div><div class="card-sub" id="historySub">รายการอาหารที่คุณยืนยันและบันทึกแล้ว</div></div><span class="tag" id="historyCount">0 รายการ</span></div><div class="history-filter"><label for="historyDate">ดูวันที่</label><input type="date" id="historyDate"><button class="btn btn-outline" id="historyToday">วันนี้</button></div><div class="history-list" id="historyList"><div class="no-history">ยังไม่มีรายการอาหารที่บันทึกในวันนี้</div></div></section>
+  <section class="card history" id="summary"><div class="card-head"><div><div class="card-title">📊 สรุปย้อนหลัง</div><div class="card-sub">คาร์บเฉลี่ยต่อวัน คิดจากมื้อที่บันทึกไว้ในแอป</div></div><span class="tag" id="sumTag">30 วัน</span></div><div id="sumChips" style="display:flex;gap:6px;padding:12px 20px 0"><button class="chip on" data-r="30">1 เดือน</button><button class="chip" data-r="90">3 เดือน</button><button class="chip" data-r="365">1 ปี</button></div><div class="card-body" id="sumBody"></div></section>
   <section class="card history" id="quickCarb"><div class="card-head"><div><div class="card-title">⚡ เพิ่มด่วนตามหน่วยคาร์บ</div><div class="card-sub">กดเพื่อเพิ่มลงมื้อนี้ ครั้งละ 1 คาร์บ · แสดงน้ำหนักอาหารเป็นกรัม</div></div><span class="tag">เกณฑ์คาร์บ</span></div><div class="qc-grid" id="quickList"></div><div class="card-body" style="padding-top:6px"><div class="microcopy" style="margin-top:0">เกณฑ์: 1 คาร์บ = คาร์โบไฮเดรตเฉลี่ย 15 กรัม (12–18 กรัม) · หมวดข้าว-แป้ง 18 กรัม · ผลไม้ ผัก น้ำตาล 15 กรัม · นม 12 กรัม ตามเว็บ moph.go.th ปริมาณทัพพี/แผ่น/แก้วเป็นค่าประมาณ ขนาดจริงอาจต่างกัน กดซ้ำเพื่อเพิ่มเป็น 2, 3 คาร์บ แก้น้ำหนักในรายการได้ และควรปรึกษาทีมรักษา</div></div></section>
   <section class="card history" id="foodTable"><div class="card-head"><div><div class="card-title">📚 ตารางคาร์บอาหาร</div><div class="card-sub">คาร์โบไฮเดรตต่อ 100 กรัม และต่อ 1 กรัม (ค่าประมาณ)</div></div><span class="tag" id="fdCount">0 รายการ</span></div><div class="fd-tools"><input class="fd-search" id="fdSearch" type="search" placeholder="ค้นหาอาหาร เช่น ข้าว ส้ม" autocomplete="off"></div><div class="chips" id="fdChips"></div><div class="fd-list" id="foodTableList"></div><div class="card-body" style="padding-top:14px"><div class="card-sub" style="margin:0 0 9px;font-weight:800;color:#3c5348">＋ เพิ่มอาหารของฉัน (ค่าคาร์บต่อ 100 กรัม)</div><div class="fd-form"><input id="cfName" placeholder="ชื่ออาหาร" maxlength="60"><input id="cfCarb" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="กรัม/100 ก."><button class="btn btn-primary" id="cfSave">บันทึก</button></div><div class="microcopy">ค่าในตารางเป็นค่าประมาณทั่วไปของอาหารพร้อมกิน ค่าจริงขึ้นกับสูตรและวิธีปรุง (โดยเฉพาะเครื่องดื่ม ซอส และอาหารจานเดียว) ควรตรวจกับฉลากโภชนาการหรือตารางองค์ประกอบอาหารไทย และปรึกษาทีมรักษา กดปุ่ม ＋ เพื่อเพิ่มอาหารนั้นลงในมื้อปัจจุบัน ถ้าชื่อตรงกับอาหารในตาราง ค่าที่คุณเพิ่มจะถูกใช้แทน</div></div></section>
+  <section class="card history" id="photoImport"><div class="card-head"><div><div class="card-title">🖼 นำเข้าจากรูป</div><div class="card-sub">เลือกรูปอาหารจากมือถือหลายรูป แล้วเติมรายการอาหารทีหลัง</div></div><span class="tag" id="piTag">รอเติม 0</span></div><div class="card-body"><div class="backup-grid"><button class="btn btn-primary" id="piPick">🖼 เลือกรูปหลายรูป</button><button class="btn btn-outline" id="piNext" disabled>✏️ เติมข้อมูลรูปถัดไป</button></div><input class="file-input" type="file" id="piInput" accept="image/*" multiple><div class="microcopy" id="piStatus">แอปอ่านวันที่ถ่ายจากไฟล์รูป (ถ้าไม่มีจะใช้วันที่ไฟล์) แล้วสร้างมื้อ "รอเติม" ตามวันที่นั้น เก็บเป็นรูปย่อในเครื่องเท่านั้น ไม่ส่งออกไปที่ใด แนะนำครั้งละไม่เกิน 100 รูป เพราะเบราว์เซอร์เก็บได้จำกัด มื้อที่รอเติมจะไม่นับในสรุปจนกว่าจะเติมข้อมูล</div></div></section>
   <section class="card history" id="backup"><div class="card-head"><div><div class="card-title">💾 สำรองข้อมูล</div><div class="card-sub" id="backupSub">ยังไม่มีข้อมูลที่บันทึก</div></div><span class="tag" id="backupCount">0 มื้อ</span></div><div class="card-body"><div class="backup-grid"><button class="btn btn-outline" id="exJson">⬇ ไฟล์ JSON</button><button class="btn btn-outline" id="exXlsx">⬇ ไฟล์ Excel</button><button class="btn btn-outline" id="exPdf">⬇ ไฟล์ PDF</button><button class="btn btn-outline" id="imJson">⬆ นำเข้า JSON</button></div><input class="file-input" type="file" id="importInput" accept=".json,application/json"><div class="microcopy">ข้อมูลถูกเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งขึ้นเซิร์ฟเวอร์ หากล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย ควรสำรองเป็นไฟล์เป็นระยะ ไฟล์ JSON ใช้นำเข้ากลับมาได้ ส่วน Excel และ PDF ใช้ดูหรือแสดงให้ทีมรักษา (PDF จะเปิดหน้าต่างพิมพ์ ให้เลือก “บันทึกเป็น PDF”)</div></div></section>
   <div class="note"><span style="font-size:17px">ⓘ</span><div><strong>ข้อควรทราบสำหรับผู้ป่วยเบาหวาน</strong><br>แอปนี้ช่วยประมาณคาร์โบไฮเดรต ไม่ใช้วินิจฉัยโรคหรือกำหนดขนาดยา/อินซูลิน ควรตรวจสอบผลกับปริมาณอาหารจริงและคำแนะนำจากบุคลากรทางการแพทย์</div></div>
 </div>
@@ -98,7 +102,7 @@
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
 <script>
-const $=id=>document.getElementById(id);let imageFile=null,imageURL=null,items=[],meals=[],goal=null;
+const $=id=>document.getElementById(id);let imageFile=null,imageURL=null,items=[],meals=[],goal=null,editId=null;
 $('dateText').textContent=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 function toast(s){let t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
 function pick(f){if(!f)return;if(!f.type.startsWith('image/'))return toast('กรุณาเลือกไฟล์รูปภาพ');if(f.size>12*1024*1024)return toast('ไฟล์ใหญ่เกิน 12 MB');imageFile=f;if(imageURL)URL.revokeObjectURL(imageURL);imageURL=URL.createObjectURL(f);$('previewImage').src=imageURL;$('preview').style.display='block';$('uploadPrompt').style.display='none';$('changeRow').style.display='flex';$('analyzeBtn').disabled=false;toast('เพิ่มภาพเรียบร้อยแล้ว')}
@@ -138,7 +142,7 @@ function calcTotal(){let n=items.reduce((s,x)=>s+carbOf(x),0);$('totalCarbs').te
 $('manualBtn').onclick=()=>{let h=$('foodHint').value.trim(),d=[];if(h&&lookupFood(h)!==undefined)d=[{name:h,weight:100,c100:lookupFood(h)}];show(h||'มื้ออาหารของฉัน',d,false);toast('เลือกอาหารและกรอกปริมาณได้เลย')};
 $('demoBtn').onclick=()=>{let k=key();show($('foodHint').value.trim()||k,examples[k],true);toast('ตัวอย่างสาธิตเท่านั้น ไม่ใช่ผลจาก AI จริง')};
 $('analyzeBtn').onclick=()=>{if(!imageFile)return;let k=key();show($('foodHint').value.trim()||k,examples[k],true);toast('ยังไม่ได้เชื่อมต่อ AI วิเคราะห์ภาพจริง')};
-$('resetBtn').onclick=()=>{$('resultContent').style.display='none';$('resultEmpty').style.display='flex';items=[];$('resultTitle').textContent='อาหารของคุณ';$('insulinUnits').value='';clearPhoto();toast('พร้อมเริ่มใหม่')};
+$('resetBtn').onclick=()=>{editId=null;$('resultContent').style.display='none';$('resultEmpty').style.display='flex';items=[];$('resultTitle').textContent='อาหารของคุณ';$('insulinUnits').value='';clearPhoto();toast('พร้อมเริ่มใหม่')};
 const KEY='carbsnap.v1';
 /*XLSX-START*/
 function p2(n){return String(n).padStart(2,'0')}
@@ -186,18 +190,23 @@ function timeOf(ts){return new Date(ts).toLocaleTimeString('th-TH',{hour:'2-digi
 function normFoods(o){const r=Object.create(null);if(o&&typeof o==='object')Object.keys(o).slice(0,500).forEach(k=>{const n=String(k).trim().slice(0,60),c=Number(o[k]);if(n&&Number.isFinite(c)&&c>=0&&c<=100)r[n]=Math.round(c*10)/10});return r}
 function normMeal(m){if(!m||typeof m!=='object'||isNaN(Date.parse(m.ts))||!Array.isArray(m.items))return null;const sum=Number(m.sum);if(!Number.isFinite(sum))return null;let ins=(m.insulin===null||m.insulin===undefined||m.insulin==='')?null:Number(m.insulin);if(!Number.isFinite(ins))ins=null;
  const th=(typeof m.thumb==='string'&&m.thumb.length<80000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(m.thumb))?m.thumb:null;
- return{id:String(m.id??(Date.now()+'-'+Math.random().toString(36).slice(2,8))),ts:new Date(m.ts).toISOString(),title:String(m.title||'มื้ออาหาร').slice(0,100),meal:String(m.meal||'').slice(0,30),sum,insulin:ins,thumb:th,items:m.items.slice(0,60).map(x=>({name:String((x&&x.name)||'').slice(0,100),weight:Number(x&&x.weight)||0,c100:Number(x&&x.c100)||0}))}}
+ return{id:String(m.id??(Date.now()+'-'+Math.random().toString(36).slice(2,8))),ts:new Date(m.ts).toISOString(),title:String(m.title||'มื้ออาหาร').slice(0,100),meal:String(m.meal||'').slice(0,30),sum,insulin:ins,thumb:th,...(m.pending===true?{pending:true}:{}),items:m.items.slice(0,60).map(x=>({name:String((x&&x.name)||'').slice(0,100),weight:Number(x&&x.weight)||0,c100:Number(x&&x.c100)||0}))}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({meals,goal,customFoods}));return true}catch(e){toast('บันทึกลงเครื่องไม่ได้ (พื้นที่เต็ม) กรุณาสำรองข้อมูลเป็นไฟล์');return false}}
 function loadSaved(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){meals=(Array.isArray(d.meals)?d.meals:[]).map(normMeal).filter(Boolean);customFoods=normFoods(d.customFoods);if(Number(d.goal)>0){goal=Number(d.goal);$('goalDisplay').textContent=goal+' g'}}}catch(e){}}
-function makeThumb(url,max){max=max||220;return new Promise(res=>{if(!url)return res(null);const im=new Image();im.onload=()=>{try{const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',0.6))}catch(e){res(null)}};im.onerror=()=>res(null);im.src=url})}
+function makeThumb(url,max,q){max=max||220;return new Promise(res=>{if(!url)return res(null);const im=new Image();im.onload=()=>{try{const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q||0.6))}catch(e){res(null)}};im.onerror=()=>res(null);im.src=url})}
 function clearPhoto(){if(imageURL)URL.revokeObjectURL(imageURL);imageURL=null;imageFile=null;$('previewImage').removeAttribute('src');$('preview').style.display='';$('uploadPrompt').style.display='';$('changeRow').style.display='';$('analyzeBtn').disabled=true}
 $('saveBtn').onclick=async()=>{const valid=items.filter(x=>String(x.name).trim()&&Number(x.weight)>0);if(!valid.length)return toast('เพิ่มรายการอาหารและน้ำหนักก่อนบันทึก');const iv=$('insulinUnits').value.trim();let insulin=null;if(iv!==''){insulin=Number(iv);if(!(insulin>=0&&insulin<=200))return toast('กรุณาใส่จำนวนอินซูลิน 0–200 ยูนิต')}
  const btn=$('saveBtn');btn.disabled=true;const thumb=await makeThumb(imageURL);
- meals.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),ts:new Date().toISOString(),title:$('resultTitle').textContent.trim()||'มื้ออาหาร',meal:$('mealType').value,sum:valid.reduce((s,x)=>s+carbOf(x),0),insulin,thumb,items:valid.map(x=>({name:String(x.name).trim(),weight:Number(x.weight),c100:Number(x.c100)||0}))});
- btn.disabled=false;persist();renderHistory();$('resetBtn').onclick();toast('บันทึกมื้ออาหารแล้ว')};
+ const rec={title:$('resultTitle').textContent.trim()||'มื้ออาหาร',meal:$('mealType').value,sum:valid.reduce((s,x)=>s+carbOf(x),0),insulin,thumb,items:valid.map(x=>({name:String(x.name).trim(),weight:Number(x.weight),c100:Number(x.c100)||0}))};
+ const k=editId?meals.findIndex(x=>x.id===editId):-1;let wasPending=false;
+ if(k>=0){const o=meals[k];wasPending=!!o.pending;meals[k]={...o,...rec,thumb:thumb||o.thumb,pending:false}}
+ else meals.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,8),ts:new Date().toISOString(),...rec});
+ btn.disabled=false;persist();renderHistory();$('resetBtn').onclick();
+ const left=meals.filter(x=>x.pending).length;
+ if(wasPending&&left>0){toast('บันทึกแล้ว · เหลือรอเติมอีก '+left+' รูป');editNextPending()}else toast('บันทึกมื้ออาหารแล้ว')};
 let histDay=null;
 function renderHistory(){const todayK=dayKey(new Date()),selK=histDay||todayK;
- const tm=meals.filter(m=>dayKey(m.ts)===todayK);$('mealCount').textContent=tm.length;
+ const tm=meals.filter(m=>!m.pending&&dayKey(m.ts)===todayK);$('mealCount').textContent=tm.length;
  const sum=tm.reduce((s,m)=>s+m.sum,0);$('dailyCarbs').textContent=fmtNum(sum);$('dailyNote').textContent='= '+fu(tm.reduce((a,m)=>a+mealUnits(m.items),0))+' คาร์บ · รวมจากมื้อที่บันทึกแล้ว';if(goal)$('progressBar').style.width=Math.min(100,sum/goal*100)+'%';
  const list=meals.filter(m=>dayKey(m.ts)===selK).sort((a,b)=>a.ts<b.ts?1:-1);
  $('historyCount').textContent=list.length+' รายการ';
@@ -211,10 +220,10 @@ function renderHistory(){const todayK=dayKey(new Date()),selK=histDay||todayK;
  b.innerHTML='';list.forEach(m=>{const w=document.createElement('div');w.className='history-item';
   const th=m.thumb?`<img class="history-thumb" src="${m.thumb}" alt="">`:'<div class="history-emoji">🍱</div>';
   const rows=m.items.map(x=>`<tr><td>${esc(x.name)}</td><td class="r">${fmtNum(x.weight)}</td><td class="r">${fmtNum(x.c100)}</td><td class="r">${fmtNum(x.weight*x.c100/100)}</td></tr>`).join('');
-  w.innerHTML=`<div class="history-row" tabindex="0" role="button" aria-expanded="false">${th}<div class="history-info"><div class="history-name">${esc(m.title)}</div><div class="history-time">${esc(m.meal)} · ${timeOf(m.ts)} · ${m.items.length} รายการ</div></div><div><div class="history-carb">${fu(mealUnits(m.items))} คาร์บ</div><div class="history-unit">${fmtNum(m.sum)} g</div>${m.insulin!==null?`<div class="history-insulin">💉 ${fmtNum(m.insulin)} ยูนิต</div>`:''}</div><span class="chev">›</span><button class="del" data-mid="${esc(m.id)}" aria-label="ลบมื้อนี้">✕</button></div><div class="history-detail" hidden>${m.thumb?`<img class="detail-img" src="${m.thumb}" alt="ภาพอาหาร">`:''}<table class="hd-table"><thead><tr><th>รายการ</th><th class="r">น้ำหนัก (ก.)</th><th class="r">คาร์บ/100 ก.</th><th class="r">คาร์บ (ก.)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">รวม (${fu(mealUnits(m.items))} คาร์บ)</td><td class="r">${fmtNum(m.sum)}</td></tr></tfoot></table>${m.insulin!==null?`<div class="hd-ins">💉 อินซูลินที่ฉีด ${fmtNum(m.insulin)} ยูนิต</div>`:''}</div>`;
+  w.innerHTML=`<div class="history-row" tabindex="0" role="button" aria-expanded="false">${th}<div class="history-info"><div class="history-name">${esc(m.title)}</div><div class="history-time">${esc(m.meal)} · ${timeOf(m.ts)} · ${m.items.length} รายการ</div></div><div><div class="history-carb">${m.pending?'รอเติม':fu(mealUnits(m.items))+' คาร์บ'}</div>${m.pending?'':`<div class="history-unit">${fmtNum(m.sum)} g</div>`}${m.insulin!==null?`<div class="history-insulin">💉 ${fmtNum(m.insulin)} ยูนิต</div>`:''}</div>${m.pending?`<button class="fill-btn" data-edit="${esc(m.id)}">✏️ เติม</button>`:''}<span class="chev">›</span><button class="del" data-mid="${esc(m.id)}" aria-label="ลบมื้อนี้">✕</button></div><div class="history-detail" hidden>${m.thumb?`<img class="detail-img" src="${m.thumb}" alt="ภาพอาหาร">`:''}<table class="hd-table"><thead><tr><th>รายการ</th><th class="r">น้ำหนัก (ก.)</th><th class="r">คาร์บ/100 ก.</th><th class="r">คาร์บ (ก.)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">รวม (${fu(mealUnits(m.items))} คาร์บ)</td><td class="r">${fmtNum(m.sum)}</td></tr></tfoot></table>${m.insulin!==null?`<div class="hd-ins">💉 อินซูลินที่ฉีด ${fmtNum(m.insulin)} ยูนิต</div>`:''}<button class="btn btn-outline" style="margin-top:10px" data-edit="${esc(m.id)}">✏️ ${m.pending?'เติมข้อมูล':'แก้ไขมื้อนี้'}</button></div>`;
   const row=w.querySelector('.history-row'),det=w.querySelector('.history-detail');
   const toggle=()=>{const open=det.hidden;det.hidden=!open;row.setAttribute('aria-expanded',String(open));w.classList.toggle('open',open)};
-  row.onclick=e=>{if(e.target.closest('[data-mid]'))return;toggle()};row.onkeydown=e=>{if(e.target!==row)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+  row.onclick=e=>{if(e.target.closest('[data-mid],[data-edit]'))return;toggle()};w.querySelectorAll('[data-edit]').forEach(b=>{b.onclick=ev=>{ev.stopPropagation();editMeal(m.id)}});row.onkeydown=e=>{if(e.target!==row)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
   w.querySelector('[data-mid]').onclick=()=>{if(!confirm('ลบมื้อนี้ออกจากประวัติ?'))return;meals=meals.filter(x=>x.id!==m.id);persist();renderHistory()};
   b.appendChild(w)})}
 $('historyDate').onchange=e=>{const v=e.target.value;histDay=(!v||v===dayKey(new Date()))?null:v;renderHistory()};
@@ -241,6 +250,104 @@ function addQuick(i){const h=HOUSEHOLD[i];if(!h)return;const it={name:h.name,wei
  toast('เพิ่ม “'+h.name+'” = 1 คาร์บ แล้ว')}
 $('quickList').onclick=e=>{const b=e.target.closest('[data-q]');if(b)addQuick(Number(b.dataset.q))};
 renderQuick();
+/* ---- สรุปย้อนหลัง 1 เดือน / 3 เดือน / 1 ปี ---- */
+let sumRange=30;
+function renderSummary(){
+ const box=$('sumBody');if(!box)return;
+ document.querySelectorAll('#sumChips .chip').forEach(c=>c.classList.toggle('on',Number(c.dataset.r)===sumRange));
+ $('sumTag').textContent=sumRange===30?'30 วัน':sumRange===90?'90 วัน':'12 เดือน';
+ const N=sumRange,today=new Date();today.setHours(0,0,0,0);
+ const start=new Date(today);start.setDate(start.getDate()-(N-1));
+ const sK=dayKey(start),eK=dayKey(today);
+ const days=Object.create(null),foods=Object.create(null),kinds=Object.create(null);let nm=0;
+ meals.forEach(m=>{if(m.pending)return;const k=dayKey(m.ts);if(k<sK||k>eK)return;
+  const u=mealUnits(m.items),d=days[k]||(days[k]={u:0,g:0,n:0});d.u+=u;d.g+=m.sum;d.n++;nm++;
+  const kd=m.meal||'ไม่ระบุมื้อ',kk=kinds[kd]||(kinds[kd]={u:0,n:0});kk.u+=u;kk.n++;
+  m.items.forEach(x=>{const nme=String(x.name||'').trim();if(!nme)return;const f=foods[nme]||(foods[nme]={u:0,n:0});f.u+=unitsOf(x);f.n++})});
+ const keys=Object.keys(days);
+ if(!keys.length){box.innerHTML='<div class="no-history">ยังไม่มีมื้อที่บันทึกในช่วงนี้</div>';return}
+ const totU=keys.reduce((a,k)=>a+days[k].u,0),totG=keys.reduce((a,k)=>a+days[k].g,0);
+ const avgU=totU/keys.length,avgG=totG/keys.length;
+ const hi=keys.reduce((a,k)=>days[k].u>days[a].u?k:a,keys[0]);
+ const hiTxt=new Date(hi+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+ const ok=goal?keys.filter(k=>days[k].g<=goal).length:null;
+ /* กราฟ: 1 เดือน=รายวัน · 3 เดือน=รายสัปดาห์ · 1 ปี=รายเดือน (ค่าเฉลี่ยต่อวันที่มีบันทึก) */
+ const bk=[];
+ if(N<=31){for(let i=0;i<N;i++){const d=new Date(start);d.setDate(d.getDate()+i);const v=days[dayKey(d)];bk.push({lab:String(d.getDate()),v:v?v.u:0})}}
+ else if(N<=100){for(let i=0;i<N;i+=7){let u=0,c=0;const d0=new Date(start);d0.setDate(d0.getDate()+i);for(let j=i;j<Math.min(i+7,N);j++){const d=new Date(start);d.setDate(d.getDate()+j);const v=days[dayKey(d)];if(v){u+=v.u;c++}}bk.push({lab:d0.getDate()+'/'+(d0.getMonth()+1),v:c?u/c:0})}}
+ else{for(let i=11;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1),pre=d.getFullYear()+'-'+p2(d.getMonth()+1);let u=0,c=0;keys.forEach(k=>{if(k.slice(0,7)===pre){u+=days[k].u;c++}});bk.push({lab:d.toLocaleDateString('th-TH',{month:'short'}),v:c?u/c:0})}}
+ const goalU=goal?goal/15:0,mx=Math.max(1,goalU,...bk.map(b=>b.v))*1.1;
+ const W=340,H=120,L=26,B=16,T=8,bw=(W-L-4)/bk.length,step=bk.length<=12?1:Math.ceil(bk.length/8);
+ const yy=v=>T+(H-T)*(1-v/mx);
+ let svg='<svg viewBox="0 0 '+W+' '+(H+B)+'" width="100%" role="img" aria-label="กราฟคาร์บเฉลี่ย">';
+ [0,.5,1].forEach(f=>{const y=yy(mx*f);svg+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+y+'" y2="'+y+'" stroke="#e4e9e5"/><text x="'+(L-3)+'" y="'+(y+3)+'" font-size="8" text-anchor="end" fill="#8a958e">'+fu(mx*f)+'</text>'});
+ bk.forEach((b,i)=>{const x=L+i*bw+bw*.15,h=(H-T)*b.v/mx;if(b.v>0)svg+='<rect x="'+x+'" y="'+(yy(b.v))+'" width="'+(bw*.7)+'" height="'+h+'" rx="2" fill="'+(goalU&&b.v>goalU?'#b8862f':'#0b5a53')+'"/>';if(i%step===0)svg+='<text x="'+(x+bw*.35)+'" y="'+(H+11)+'" font-size="8" text-anchor="middle" fill="#8a958e">'+b.lab+'</text>'});
+ if(goalU)svg+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+yy(goalU)+'" y2="'+yy(goalU)+'" stroke="#b8862f" stroke-dasharray="4 3"/>';
+ svg+='</svg>';
+ const topF=Object.entries(foods).sort((a,b)=>b[1].u-a[1].u).slice(0,5),mxF=topF.length?topF[0][1].u:1;
+ const kindL=Object.entries(kinds).sort((a,b)=>b[1].u-a[1].u);
+ const box2=(t,v,n)=>'<div class="sum-box"><div class="sum-t">'+t+'</div><div class="sum-v">'+v+'</div><div class="sum-n">'+n+'</div></div>';
+ box.innerHTML='<div class="sum-grid">'
+  +box2('เฉลี่ยต่อวัน',fu(avgU)+' <small>คาร์บ</small>','≈ '+fmtNum(r1(avgG))+' g')
+  +box2('วันที่มีบันทึก',keys.length+' <small>วัน</small>','จาก '+N+' วัน · '+nm+' มื้อ')
+  +box2('วันที่คาร์บสูงสุด',fu(days[hi].u)+' <small>คาร์บ</small>',hiTxt)
+  +(ok!==null?box2('วันที่ไม่เกินเป้า',ok+'/'+keys.length+' <small>วัน</small>','เป้า '+fmtNum(goal)+' g/วัน'):box2('คาร์บรวม',fu(totU)+' <small>คาร์บ</small>','ยังไม่ตั้งเป้าหมาย'))
+  +'</div><div class="sum-h">คาร์บเฉลี่ยต่อวัน ('+(N<=31?'รายวัน':N<=100?'รายสัปดาห์':'รายเดือน')+')</div>'+svg
+  +(goalU?'<div class="microcopy" style="margin-top:4px">เส้นประ = เป้าหมาย ≈ '+fu(goalU)+' คาร์บ (แปลงที่ 15 g ต่อคาร์บ) · แท่งสีทองคือสูงกว่าเป้า</div>':'')
+  +'<div class="sum-h">อาหารที่กินบ่อย (คาร์บรวม)</div>'
+  +topF.map(([n,f])=>'<div class="sum-row"><div class="sum-rn">'+esc(n)+' <small>×'+f.n+'</small></div><div class="sum-bar"><span style="width:'+Math.max(4,f.u/mxF*100)+'%"></span></div><div class="sum-rv">'+fu(f.u)+'</div></div>').join('')
+  +'<div class="sum-h">แยกตามมื้อ (คาร์บเฉลี่ยต่อมื้อ)</div>'
+  +kindL.map(([n,k])=>'<div class="sum-row"><div class="sum-rn">'+esc(n)+' <small>'+k.n+' มื้อ</small></div><div class="sum-rv" style="width:auto">'+fu(k.u/k.n)+' คาร์บ</div></div>').join('')
+  +'<div class="microcopy">คำนวณจากมื้อที่บันทึกไว้เท่านั้น ค่าเฉลี่ยคิดเฉพาะวันที่มีบันทึก</div>';
+}
+$('sumChips').onclick=e=>{const b=e.target.closest('[data-r]');if(b){sumRange=Number(b.dataset.r);renderSummary()}};
+{const _rh=renderHistory;renderHistory=function(){_rh();renderSummary()}}
+renderSummary();
+/* ---- นำเข้าจากรูป (เติมข้อมูลทีหลัง) ---- */
+async function exifDate(file){try{
+ const v=new DataView(await file.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xFFD8)return null;let o=2;
+ while(o+4<v.byteLength){const mk=v.getUint16(o);if(mk===0xFFDA||mk<0xFF00)break;const len=v.getUint16(o+2);
+  if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,g16=q=>v.getUint16(q,le),g32=q=>v.getUint32(q,le);
+   const rd=(ifd,tag)=>{const n=g16(ifd);for(let i=0;i<n;i++){const e=ifd+2+i*12;if(g16(e)===tag)return{cnt:g32(e+4),val:e+8}}return null};
+   const str=e=>{if(!e)return null;const q=e.cnt>4?t+g32(e.val):e.val;let r='';for(let i=0;i<e.cnt-1;i++)r+=String.fromCharCode(v.getUint8(q+i));return r};
+   const i0=t+g32(t+4);let st=null;const ex=rd(i0,0x8769);
+   if(ex){const ifd=t+g32(ex.val);st=str(rd(ifd,0x9003))||str(rd(ifd,0x9004))}
+   if(!st)st=str(rd(i0,0x0132));
+   const m=st&&st.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);
+   if(m){const d=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]);if(!isNaN(d)&&d.getFullYear()>1990)return d}
+   return null}
+  o+=2+len}
+}catch(e){}return null}
+function mealByHour(d){const h=d.getHours();return h<10?'มื้อเช้า':h<15?'มื้อกลางวัน':h<21?'มื้อเย็น':'ของว่าง'}
+function renderPending(){const n=meals.filter(m=>m.pending).length;$('piTag').textContent='รอเติม '+n;$('piNext').disabled=!n}
+function editMeal(id){const m=meals.find(x=>x.id===id);if(!m)return;
+ clearPhoto();show(m.pending?'อาหารของคุณ':m.title,m.items,false);editId=id;
+ $('resultThumb').src=m.thumb||'';$('resultThumb').style.display=m.thumb?'block':'none';
+ $('insulinUnits').value=m.insulin===null||m.insulin===undefined?'':m.insulin;
+ const mt=$('mealType');if([...mt.options].some(o=>o.value===m.meal))mt.value=m.meal;
+ $('resultMeta').textContent='กำลังเติม/แก้ไขมื้อวันที่ '+new Date(m.ts).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' '+timeOf(m.ts)}
+function editNextPending(){const l=meals.filter(m=>m.pending).sort((a,b)=>a.ts<b.ts?-1:1);if(l.length)editMeal(l[0].id)}
+$('piPick').onclick=()=>$('piInput').click();
+$('piNext').onclick=editNextPending;
+$('piInput').onchange=async e=>{
+ let files=[...e.target.files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name));e.target.value='';
+ if(!files.length)return;if(files.length>150){files=files.slice(0,150);toast('นำเข้าครั้งละไม่เกิน 150 รูป ใช้ 150 รูปแรก')}
+ const st=$('piStatus'),old=st.textContent,have=new Set(meals.map(m=>m.id)),add=[];let dup=0,fail=0;
+ $('piPick').disabled=true;
+ for(let i=0;i<files.length;i++){const f=files[i];st.textContent='กำลังนำเข้า '+(i+1)+'/'+files.length+' …';
+  const id='img-'+[f.name,f.size,f.lastModified].join('-').replace(/[^\w.-]/g,'_');
+  if(have.has(id)){dup++;continue}
+  const d=(await exifDate(f))||new Date(f.lastModified);const url=URL.createObjectURL(f);
+  const th=await makeThumb(url,260,0.5);URL.revokeObjectURL(url);
+  if(!th||th.length>=80000){fail++;continue}
+  have.add(id);add.push({id,ts:d.toISOString(),title:'รูปอาหาร',meal:mealByHour(d),sum:0,insulin:null,thumb:th,items:[],pending:true})}
+ $('piPick').disabled=false;st.textContent=old;
+ if(!add.length){toast(dup?'รูปเหล่านี้นำเข้าไว้แล้ว':'นำเข้าไม่ได้ (ไฟล์ไม่รองรับ)');return}
+ const prev=meals;meals=[...add,...meals];
+ if(!persist()){meals=prev;return}
+ renderHistory();toast('นำเข้า '+add.length+' รูป'+(dup?' · ข้ามซ้ำ '+dup:'')+(fail?' · ใช้ไม่ได้ '+fail:''))};
+{const _rh2=renderHistory;renderHistory=function(){_rh2();renderPending()}}
+renderPending();
 $('fdChips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;dbCat=b.dataset.cat;renderFoodDb()};
 $('fdSearch').oninput=e=>{dbQuery=e.target.value;if(dbQuery.trim())dbCat='ทั้งหมด';renderFoodDb()};
 $('foodTableList').onclick=e=>{const a=e.target.closest('[data-add]');if(a)return addFoodToMeal(a.dataset.add);const d=e.target.closest('[data-delf]');if(d){const n=d.dataset.delf;if(!confirm('ลบ “'+n+'” ออกจากอาหารของฉัน?'))return;delete customFoods[n];persist();refreshFoodList();renderFoodDb()}};
