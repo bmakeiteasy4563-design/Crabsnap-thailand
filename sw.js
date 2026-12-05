@@ -1,4 +1,4 @@
-const CACHE_NAME = "carbsnap-thailand-v3";
+const CACHE_NAME = "iya-carb-v1";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
